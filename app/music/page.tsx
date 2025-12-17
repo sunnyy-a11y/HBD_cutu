@@ -5,54 +5,35 @@ import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { ArrowLeft, Music, Play, Pause, SkipForward, SkipBack } from "lucide-react"
 
+function publicAudioUrl(filename: string) {
+  // Ensures filenames with spaces/parentheses work as a URL path.
+  return encodeURI(`/${filename}`)
+}
+
 const playlist = [
   {
     title: "Tum Hi Ho",
     artist: "Arijit Singh",
-    url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
+    file: "Tum_Hi_Ho_Arijit_Singh.mp3",
     gif: "/images/7.gif",
   },
   {
     title: "Kal Ho Naa Ho",
     artist: "Sonu Nigam",
-    url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3",
+    file: "Kal Ho Naa Ho (PenduJatt.Com.Se).mp3",
     gif: "/images/8.gif",
   },
   {
     title: "Levitating",
     artist: "Dua Lipa",
-    url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3",
+    file: "Levitating-(SambalpuriStar.In).mp3",
     gif: "/images/4.gif",
   },
   {
     title: "Channa Mereya",
     artist: "Arijit Singh",
-    url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3",
+    file: "Channa Mereya-(Mr-Jat.in).mp3",
     gif: "/images/5.gif",
-  },
-  {
-    title: "Anti-Hero",
-    artist: "Taylor Swift",
-    url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3",
-    gif: "/images/6.gif",
-  },
-  {
-    title: "Dil Diyan Gallan",
-    artist: "Atif Aslam",
-    url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3",
-    gif: "/images/9.gif",
-  },
-  {
-    title: "Flowers",
-    artist: "Miley Cyrus",
-    url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-7.mp3",
-    gif: "/images/3.gif",
-  },
-  {
-    title: "Kesariya",
-    artist: "Arijit Singh",
-    url: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3",
-    gif: "/images/10.gif",
   },
 ]
 
@@ -124,7 +105,7 @@ export default function MusicPage() {
 
         <audio
           ref={audioRef}
-          src={playlist[currentSong].url}
+          src={publicAudioUrl(playlist[currentSong].file)}
           onEnded={nextSong}
           onPlay={() => setIsPlaying(true)}
           onPause={() => setIsPlaying(false)}
